@@ -1,7 +1,7 @@
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
 export const RULES = Object.freeze({
-  capacity: 2,
+  capacity: 4,
   minPlayers: 2,
   tickRate: 20,
   tickMs: 50,
@@ -9,12 +9,16 @@ export const RULES = Object.freeze({
   scoreCap: 5,
   turnTicks: 3600,
   respawnTicks: 80,
-  mapWidth: 15,
-  mapHeight: 11,
-  pulse: false,
-  reconnect: false,
-  botFill: false,
-  maps: Object.freeze(["harbor-15"]),
+  mapWidth: 19,
+  mapHeight: 13,
+  pulse: true,
+  pulseCooldownTicks: 120,
+  pulseStunTicks: 20,
+  pulseRadius: 2,
+  reconnect: true,
+  reconnectGraceTicks: 600,
+  botFill: true,
+  maps: Object.freeze(["harbor", "breakwater", "sandbar"]),
 });
 
 export const DIRS = Object.freeze({

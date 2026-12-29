@@ -1,0 +1,79 @@
+{
+  "schema": "clawhunt.asset-inventory/1",
+  "sku": "B3-MULTIPLAYER-GAME-TIDEMARK",
+  "category": "run-games",
+  "categoryLabel": "可运行游戏工程",
+  "version": "0.2.0",
+  "generatedAt": "2026-12-29",
+  "repository": "https://github.com/laisy25/clawhunt-16660",
+  "thisOrder": {
+    "sets": 1,
+    "versions": [
+      {
+        "id": "v0.1.0",
+        "tag": "v0.1.0",
+        "role": "2-player 15×11 prototype: pickup, carry, dock delivery and score",
+        "players": [2],
+        "maps": 1,
+        "runnable": true
+      },
+      {
+        "id": "v0.2.0",
+        "tag": "v0.2.0",
+        "role": "2–4 player 19×13 release: three maps, pulse, bots, 30 s reconnect window",
+        "players": [2, 3, 4],
+        "maps": 3,
+        "runnable": true
+      }
+    ],
+    "players": { "min": 2, "max": 4 },
+    "maps": ["harbor", "breakwater", "sandbar"],
+    "formats": [
+      "JavaScript ES modules",
+      "HTML5 Canvas",
+      "WebSocket JSON",
+      "Markdown",
+      "JSON",
+      "PNG",
+      "SHA-256",
+      "Git"
+    ],
+    "license": { "code": "MIT", "content": "CC0-1.0" },
+    "runtimeDependencies": ["Node.js >=20 (tested 24.14.0)", "ws 8.23.4"],
+    "externalRuntimeAssets": 0,
+    "evidence": [
+      "evidence/node-tests-v0.1.0.log",
+      "evidence/node-tests-v0.2.0.log",
+      "evidence/e2e-v0.2.0.json",
+      "evidence/replay-v0.2.0.json",
+      "evidence/browser-smoke-v0.2.0.json",
+      "evidence/inventory-check.json",
+      "evidence/provenance-check.json",
+      "evidence/screenshots/"
+    ]
+  },
+  "availability": {
+    "stockAfterThisOrder": 0,
+    "additionalWithin72h": 1,
+    "sustainedPerWeek": 2,
+    "unitDefinition": "一套 = 同一仓库的两个可运行版本（v0.1.0 2 人原型 + v0.2.0 2–4 人版本）、原创素材、设计/交付文档、测试与证据",
+    "additionalTerms": "追加套件须另单确认；采用独立主题/地图与同规格，不含在本单价格与工期承诺内。",
+    "noStockClaim": "除本单 1 套外不声称已有现货；1 套/72h 与 2 套/周为可追加产能，不是现成库存。"
+  },
+  "boundaries": {
+    "included": [
+      "可运行游戏工程类材料",
+      "双版本源码与原创素材",
+      "版本历史与设计草案",
+      "来源与授权说明",
+      "本地验证脚本与证据"
+    ],
+    "excluded": [
+      "轨迹、试玩评审类成品",
+      "真人玩家、语音或视频",
+      "公网托管 SLA、账号系统、数据库",
+      "原生移动端应用",
+      "外部素材采购"
+    ]
+  }
+}

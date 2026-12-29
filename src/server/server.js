@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
 import { VERSION, RULES, VALID_DIRS } from "../shared/version.js";
 import { createMatch, step, snapshotFor } from "../shared/core.js";
+import { chooseBotInput } from "../shared/bot.js";
 import { stateHash } from "./hash.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -122,7 +123,7 @@ export function createGameServer(options = {}) {
     port: Number.isInteger(options.port) ? options.port : 8080,
     tickIntervalMs: Number.isFinite(options.tickIntervalMs) ? options.tickIntervalMs : RULES.tickMs,
     autoTick: options.autoTick !== false,
-    disconnectGraceTicks: Number.isInteger(options.disconnectGraceTicks) ? options.disconnectGraceTicks : 600,
+    disconnectGraceTicks: Number.isInteger(options.disconnectGraceTicks) ? options.disconnectGraceTicks : RULES.reconnectGraceTicks,
     maxRooms: Number.isInteger(options.maxRooms) ? options.maxRooms : 100,
     quiet: options.quiet === true,
   };
@@ -336,7 +337,7 @@ export function createGameServer(options = {}) {
           mapId: null,
           players: new Map(),
           match: null,
-          stats: { invalidInputs: 0, duplicateInputs: 0, messages: 0 },
+          stats: { invalidInputs: 0, duplicateInputs: 0, acceptedInputs: 0, botTakeovers: 0, messages: 0 },
         };
         const host = addHumanPlayer(newRoom, message.name);
         host.ws = context.ws;
@@ -381,7 +382,47 @@ export function createGameServer(options = {}) {
           sendError(context.ws, "UNSUPPORTED", "This version does not support reconnect");
           return;
         }
-        sendError(context.ws, "UNSUPPORTED", "This version does not support reconnect");
+        if (context.room) {
+          sendError(context.ws, "ALREADY_IN_ROOM", "This connection is already in a room");
+          return;
+        }
+        if (typeof message.token !== "string" || message.token.length === 0) {
+          sendError(context.ws, "RESUME_NOT_FOUND", "Resume token is missing");
+          return;
+        }
+        const record = tokens.get(message.token);
+        const targetRoom = record ? record.room : null;
+        const targetPlayer = targetRoom ? targetRoom.players.get(record.playerId) : null;
+        if (!targetRoom || !targetPlayer) {
+          sendError(context.ws, "RESUME_NOT_FOUND", "Resume token is not valid");
+          return;
+        }
+        if (targetRoom.status !== "playing") {
+          sendError(context.ws, targetRoom.status === "ended" ? "GAME_OVER" : "RESUME_UNAVAILABLE", "The match is not running");
+          return;
+        }
+        if (targetPlayer.ws && targetPlayer.ws.readyState === 1) {
+          try {
+            targetPlayer.ws.close(4001, "replaced by reconnect");
+          } catch (error) {
+            // ignore the old socket if it is already closing
+          }
+        }
+        targetPlayer.ws = context.ws;
+        targetPlayer.connected = true;
+        targetPlayer.disconnectedAtTick = null;
+        targetPlayer.lastSeq = 0;
+        targetPlayer.pending = {};
+        context.room = targetRoom;
+        context.playerId = targetPlayer.id;
+        const statePlayer = targetRoom.match ? targetRoom.match.players.find((item) => item.id === targetPlayer.id) : null;
+        if (statePlayer) {
+          statePlayer.connected = true;
+          statePlayer.botControlled = false;
+        }
+        sendJson(context.ws, welcomeMessage(targetRoom, targetPlayer));
+        sendJson(context.ws, roomMessage(targetRoom));
+        sendJson(context.ws, stateMessage(targetRoom));
         return;
       }
       case "ready": {
@@ -447,20 +488,60 @@ export function createGameServer(options = {}) {
           return;
         }
         if (message.action !== undefined) {
-          room.stats.invalidInputs += 1;
-          sendError(context.ws, "UNSUPPORTED", "Actions are not supported in this version");
-          return;
+          if (message.action !== "pulse") {
+            room.stats.invalidInputs += 1;
+            sendError(context.ws, "BAD_ACTION", "Unknown action");
+            return;
+          }
+          if (!RULES.pulse) {
+            room.stats.invalidInputs += 1;
+            sendError(context.ws, "UNSUPPORTED", "Pulse is not supported in this version");
+            return;
+          }
         }
         if (message.seq <= player.lastSeq) {
           room.stats.duplicateInputs += 1;
           return;
         }
         player.lastSeq = message.seq;
+        room.stats.acceptedInputs += 1;
         if (message.dir !== undefined) player.pending.dir = message.dir;
+        if (message.action === "pulse") player.pending.action = "pulse";
         return;
       }
       case "addBot": {
-        sendError(context.ws, "UNSUPPORTED", "This version does not support bot fill");
+        if (!room || !player) {
+          requireRoom(context);
+          return;
+        }
+        if (!RULES.botFill) {
+          sendError(context.ws, "UNSUPPORTED", "This version does not support bot fill");
+          return;
+        }
+        if (room.status !== "lobby") {
+          sendError(context.ws, "NOT_IN_LOBBY", "Bots can only be added in the lobby");
+          return;
+        }
+        const slot = firstFreeSlot(room);
+        if (!slot) {
+          sendError(context.ws, "ROOM_FULL", "Room is full");
+          return;
+        }
+        const bot = {
+          id: "p" + slot,
+          slot,
+          name: "BOT-" + slot,
+          token: null,
+          ws: null,
+          ready: true,
+          isBot: true,
+          connected: true,
+          disconnectedAtTick: null,
+          lastSeq: 0,
+          pending: {},
+        };
+        room.players.set(bot.id, bot);
+        broadcastRoom(room);
         return;
       }
       default:
@@ -492,12 +573,26 @@ export function createGameServer(options = {}) {
   function tickAll() {
     for (const room of [...rooms.values()]) {
       if (room.status !== "playing" || !room.match) continue;
+      if (RULES.reconnect) {
+        for (const statePlayer of room.match.players) {
+          if (statePlayer.isBot || statePlayer.connected || statePlayer.botControlled) continue;
+          const roomPlayer = room.players.get(statePlayer.id);
+          if (!roomPlayer || roomPlayer.disconnectedAtTick === null) continue;
+          if (room.match.tick - roomPlayer.disconnectedAtTick >= settings.disconnectGraceTicks) {
+            statePlayer.botControlled = true;
+            room.stats.botTakeovers += 1;
+            broadcast(room, { t: "event", type: "takeover", tick: room.match.tick, player: statePlayer.id });
+          }
+        }
+      }
       const inputs = {};
       for (const statePlayer of room.match.players) {
-        if (statePlayer.isBot || statePlayer.botControlled) continue;
-        const roomPlayer = room.players.get(statePlayer.id);
-        if (!roomPlayer) continue;
-        inputs[statePlayer.id] = roomPlayer.pending;
+        if (statePlayer.isBot || statePlayer.botControlled) {
+          inputs[statePlayer.id] = chooseBotInput(room.match, statePlayer.id);
+        } else {
+          const roomPlayer = room.players.get(statePlayer.id);
+          inputs[statePlayer.id] = roomPlayer ? roomPlayer.pending : {};
+        }
       }
       const events = step(room.match, inputs);
       for (const roomPlayer of room.players.values()) roomPlayer.pending = {};
@@ -532,9 +627,6 @@ export function createGameServer(options = {}) {
     if (tickTimer) {
       clearInterval(tickTimer);
       tickTimer = null;
-    }
-    for (const room of rooms.values()) {
-      if (room.match) room.match.status = room.match.status === "playing" ? "paused" : room.match.status;
     }
   }
 

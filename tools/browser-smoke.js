@@ -312,6 +312,36 @@ async function run() {
       pulse = pulseSeen === true;
     }
 
+    let reconnect = null;
+    if (capabilities.reconnect) {
+      const beforeReload = await page1.evaluate("window.__TIDEMARK_DEBUG__.state.tick");
+      await page1.evaluate("window.__TIDEMARK_RELOAD_MARKER__ = 'old-page'");
+      await page1.cdp.send("Page.reload", { ignoreCache: true });
+      await waitFor(
+        "page reload to resume the room",
+        async () => {
+          try {
+            return await page1.evaluate(
+              "window.__TIDEMARK_RELOAD_MARKER__ === undefined && document.readyState === 'complete' && typeof window.__TIDEMARK_DEBUG__ === 'object' && window.__TIDEMARK_DEBUG__.state && window.__TIDEMARK_DEBUG__.state.status === 'playing' && window.__TIDEMARK_DEBUG__.room === " +
+                JSON.stringify(roomCode) +
+                " && window.__TIDEMARK_DEBUG__.playerId === 'p1'",
+            );
+          } catch (error) {
+            return false;
+          }
+        },
+        10000,
+      );
+      const afterReload = await page1.evaluate("window.__TIDEMARK_DEBUG__.state.tick");
+      if (!(afterReload >= beforeReload)) throw new Error("reload did not resume the same room state");
+      reconnect = {
+        resumed: true,
+        beforeReload,
+        afterReload,
+        tokenStored: await page1.evaluate("window.__TIDEMARK_DEBUG__.tokenStored"),
+      };
+    }
+
     const tick1 = await page1.evaluate("window.__TIDEMARK_DEBUG__.state.tick");
     const tick2 = await page2.evaluate("window.__TIDEMARK_DEBUG__.state.tick");
     if (!(tick1 > 0 && tick2 > 0)) throw new Error("Snapshots did not advance on both pages");
@@ -345,6 +375,8 @@ async function run() {
         keyboardMovedFirstPlayer: true,
         pulse: pulse,
         pulseCapability: Boolean(capabilities.pulse),
+        reconnectCapability: Boolean(capabilities.reconnect),
+        reconnectResumed: reconnect ? reconnect.resumed : null,
         noConsoleErrors: consoleErrors.length === 0,
         noUnhandledExceptions: exceptions.length === 0,
         noExternalRequests: externalRequests.length === 0,
@@ -353,6 +385,7 @@ async function run() {
       observations: {
         before,
         afterMove,
+        reconnect,
         tickFirstPage: tick1,
         tickSecondPage: tick2,
         requests: allRequests.length,

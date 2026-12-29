@@ -142,6 +142,8 @@ export function createMatch(options) {
       connected: true,
       isBot: Boolean(player.isBot),
       botControlled: Boolean(player.isBot),
+      stunnedUntilTick: 0,
+      pulseReadyAt: 0,
     })),
     nodes: map.nodes.map((node) => ({ x: node.x, y: node.y, active: true, respawnAt: null })),
     winner: null,
@@ -172,6 +174,8 @@ export function snapshotFor(state) {
       connected: player.connected,
       isBot: player.isBot,
       botControlled: player.botControlled,
+      stunnedUntilTick: player.stunnedUntilTick,
+      pulseReadyAt: player.pulseReadyAt,
     })),
     nodes: state.nodes.map((node) => ({
       x: node.x,
@@ -195,9 +199,32 @@ export function step(state, inputs = {}) {
     if (DIR_SET.has(input.dir)) player.dir = input.dir;
   }
 
+  if (RULES.pulse) {
+    const pulses = [];
+    for (const player of state.players) {
+      const input = inputs[player.id];
+      if (!input || input.action !== "pulse") continue;
+      if (tick < player.stunnedUntilTick) continue;
+      if (tick < player.pulseReadyAt) continue;
+      pulses.push(player);
+    }
+    for (const pulser of pulses) {
+      pulser.pulseReadyAt = tick + RULES.pulseCooldownTicks;
+      events.push({ type: "pulse", tick, player: pulser.id, x: pulser.x, y: pulser.y });
+      for (const target of state.players) {
+        if (target === pulser) continue;
+        const distance = Math.abs(target.x - pulser.x) + Math.abs(target.y - pulser.y);
+        if (distance > RULES.pulseRadius) continue;
+        target.stunnedUntilTick = Math.max(target.stunnedUntilTick, tick + RULES.pulseStunTicks);
+        events.push({ type: "stun", tick, by: pulser.id, player: target.id });
+      }
+    }
+  }
+
   if (tick % RULES.moveEveryTicks === 0) {
     for (const player of state.players) {
       if (player.dir === "stop") continue;
+      if (tick < player.stunnedUntilTick) continue;
       const delta = DIRS[player.dir];
       if (!delta) continue;
       const nx = player.x + delta.x;
