@@ -1,0 +1,23 @@
+{
+  "name": "tidemark",
+  "version": "0.1.0",
+  "description": "TIDEMARK — original real-time multiplayer browser game engineering sample (v0.1.0 / v0.2.0).",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server/main.js",
+    "test": "node --test tests/core.test.js tests/server.test.js tests/structure.test.js",
+    "test:core": "node --test tests/core.test.js",
+    "test:server": "node --test tests/server.test.js",
+    "test:structure": "node --test tests/structure.test.js",
+    "test:browser": "node tools/browser-smoke.js",
+    "manifest": "node tools/make-manifest.js"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  }
+}

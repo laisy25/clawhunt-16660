@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TIDEMARK · 潮痕争夺</title>
+  <meta name="description" content="TIDEMARK — original real-time multiplayer browser game engineering sample.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand__logo" src="/assets/logo.svg" alt="" width="52" height="52">
+        <div>
+          <h1 class="brand__title">TIDEMARK</h1>
+          <p class="brand__subtitle">潮痕争夺 · 实时多人联机</p>
+        </div>
+      </div>
+      <div class="topbar__meta">
+        <span class="badge" id="version-badge">v0.1.0</span>
+        <span class="badge badge--muted" id="connection-status">连接中…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage">
+        <div class="canvas-wrap">
+          <canvas id="canvas" width="960" height="704" aria-label="TIDEMARK 对局棋盘"></canvas>
+          <div class="overlay hidden" id="overlay">
+            <div class="overlay__title" id="overlay-title"></div>
+            <div class="overlay__sub" id="overlay-sub"></div>
+          </div>
+        </div>
+        <div class="stage__hint" id="stage-hint">创建或加入房间后，在浏览器里实时对战。</div>
+      </section>
+
+      <aside class="panel">
+        <section class="card" id="lobby-card">
+          <div id="entry">
+            <h2>进入房间</h2>
+            <label class="field" for="name"><span>玩家名</span>
+              <input id="name" maxlength="16" placeholder="P1" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="row">
+              <button class="btn btn--primary" id="create" type="button">创建房间</button>
+              <button class="btn" id="join" type="button">加入</button>
+            </div>
+            <label class="field" for="room-code"><span>房间码</span>
+              <input id="room-code" maxlength="4" placeholder="ABCD" autocomplete="off" spellcheck="false" autocapitalize="characters">
+            </label>
+            <p class="status" id="status-message" role="status"></p>
+          </div>
+
+          <div id="lobby-room" class="hidden">
+            <div class="roomcode">房间 <strong id="room-code-display"></strong></div>
+            <label class="field" id="map-field" for="map-select" hidden>
+              <span>地图</span>
+              <select id="map-select"></select>
+            </label>
+            <ul class="player-list" id="player-list"></ul>
+            <div class="row row--wrap">
+              <button class="btn btn--primary" id="ready" type="button">准备</button>
+              <button class="btn" id="start" type="button">开始</button>
+              <button class="btn" id="add-bot" type="button" hidden>添加 bot</button>
+            </div>
+            <p class="fineprint" id="lobby-hint">所有玩家准备后，任意玩家可开始。</p>
+          </div>
+        </section>
+
+        <section class="card hidden" id="game-card">
+          <h2>对局</h2>
+          <div class="scoreboard" id="scoreboard"></div>
+          <div class="stats">
+            <span>剩余时间 <strong id="timer">03:00</strong></span>
+            <span id="pulse-line" hidden>脉冲 <strong id="pulse-state">就绪</strong></span>
+          </div>
+          <p class="fineprint" id="game-hint">WASD / 方向键移动。</p>
+          <p class="status" id="game-message" role="status"></p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>原创工程样例 · 代码 MIT / 内容 CC0</span>
+      <span id="footer-version">TIDEMARK v0.1.0</span>
+    </footer>
+  </div>
+  <script type="module" src="/client.js"></script>
+</body>
+</html>
