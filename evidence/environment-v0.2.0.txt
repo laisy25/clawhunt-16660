@@ -1,0 +1,13 @@
+TIDEMARK v0.2.0 test environment
+testedCommit: a798130ed1e9652bb950b919e8f515962e399575
+node: v24.14.0
+npm: 11.9.0
+git: git version 2.56.1.windows.1
+ws: `-- ws@8.23.4
+os: Microsoft Windows NT 10.0.26300.0
+browser: Chrome/159.0.8154.113
+commands:
+  npm ci; npm test
+  npm run test:e2e
+  npm run test:browser
+  npm run verify:replay

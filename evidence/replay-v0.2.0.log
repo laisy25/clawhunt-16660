@@ -1,0 +1,10 @@
+# TIDEMARK v0.2.0 replay verification log
+# testedCommit: a798130ed1e9652bb950b919e8f515962e399575
+# command: npm run verify:replay
+# exitCode: 0
+
+
+> tidemark@0.2.0 verify:replay
+> node tools/replay-fixture.js
+
+replay OK: 2p/288 ticks, 4p/448 ticks -> evidence\replay-v0.2.0.json

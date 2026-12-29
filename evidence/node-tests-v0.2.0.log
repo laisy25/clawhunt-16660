@@ -1,0 +1,46 @@
+# TIDEMARK v0.2.0 test log
+# testedCommit: a798130ed1e9652bb950b919e8f515962e399575
+# commands: npm ci; npm test
+# exitCode: 0
+
+
+> tidemark@0.2.0 test
+> node --test tests/core.test.js tests/bot.test.js tests/server.test.js tests/structure.test.js
+
+✔ bot input is deterministic and a single bot delivers five cores (33.3294ms)
+✔ a stunned bot stops and an opponent in range triggers pulse (0.35ms)
+✔ a bot carrying a core returns to its own dock (1.556ms)
+✔ two and four deterministic bots finish matches without stalling (208.346ms)
+✔ v0.2 metadata and all three maps are valid (8.1376ms)
+✔ createMatch supports 2 and 4 players with pulse fields initialised (0.6587ms)
+✔ movement happens only on even ticks and walls stop a player (0.5073ms)
+✔ players cannot share a tile; the first slot wins a same-target race (0.2511ms)
+✔ pickup, carry and delivery score exactly one point (0.2198ms)
+✔ a core node respawns after its timer (0.302ms)
+✔ reaching the score cap ends the match with a unique winner (0.1737ms)
+✔ the 180 second limit ends the match; equal scores are a draw (4.608ms)
+✔ pulse stuns opponents within radius 2 and enforces the 120-tick cooldown (0.7509ms)
+✔ pulse radius is 2 and a stunned player cannot pulse (0.2329ms)
+✔ pulse can hit multiple opponents in a 4-player match (0.1823ms)
+✔ same seed and inputs replay to the same state hashes (1.2439ms)
+✔ v0.2 rejects unknown maps and player counts outside 2..4 (0.503ms)
+✔ four seats, bot fill, map selection, pulse input and duplicate-seq handling (96.3312ms)
+✔ four-seat capacity and lobby departure keep room membership consistent (14.1708ms)
+✔ a player may reconnect within the grace window; a bot takes over after it (43.3418ms)
+✔ package metadata, engine version and dependency set agree (2.5231ms)
+✔ the release maps are 19x13 with four docks and three nodes (6.883ms)
+✔ delivery, design, provenance and acceptance documents are present (6.8899ms)
+✔ licenses and source statements cover the required rights (1.3627ms)
+✔ README and delivery documents describe the two versions and supply (0.7307ms)
+✔ inventory is one set with honest availability and boundaries (0.711ms)
+✔ manifest matches every core file and excludes evidence (17.1827ms)
+✔ browser files contain no external resource URLs and no third-party media (2.5426ms)
+✔ new server and client code is present for the release features (1.0151ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 868.6107

@@ -1,0 +1,10 @@
+# TIDEMARK v0.2.0 end-to-end test log
+# testedCommit: a798130ed1e9652bb950b919e8f515962e399575
+# command: npm run test:e2e
+# exitCode: 0
+
+
+> tidemark@0.2.0 test:e2e
+> node tools/e2e.js
+
+e2e OK: 2p/224 ticks, 4p/360 ticks

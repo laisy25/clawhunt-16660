@@ -1,0 +1,56 @@
+{
+  "suite": "tidemark-browser-smoke",
+  "version": "0.2.0",
+  "testedCommit": "a798130ed1e9652bb950b919e8f515962e399575",
+  "testedAt": "2026-12-29T02:22:20.152Z",
+  "browser": "Chrome/159.0.8154.113",
+  "server": "loopback ephemeral port",
+  "room": "2KYU",
+  "checks": {
+    "twoPagesConnected": true,
+    "roomCreated": true,
+    "secondPlayerJoined": true,
+    "bothReady": true,
+    "started": true,
+    "stateAdvancedOnBothPages": true,
+    "keyboardMovedFirstPlayer": true,
+    "pulse": true,
+    "pulseCapability": true,
+    "reconnectCapability": true,
+    "reconnectResumed": true,
+    "noConsoleErrors": true,
+    "noUnhandledExceptions": true,
+    "noExternalRequests": true,
+    "noHttpErrors": true
+  },
+  "observations": {
+    "before": {
+      "x": 1,
+      "y": 1,
+      "tick": 4
+    },
+    "afterMove": {
+      "x": 5,
+      "y": 1,
+      "tick": 14
+    },
+    "reconnect": {
+      "resumed": true,
+      "beforeReload": 16,
+      "afterReload": 17,
+      "tokenStored": true
+    },
+    "tickFirstPage": 18,
+    "tickSecondPage": 18,
+    "requests": 26,
+    "externalRequests": [],
+    "consoleErrors": [],
+    "exceptions": [],
+    "httpErrors": []
+  },
+  "screenshots": [
+    "screenshots/v0.2.0-lobby.png",
+    "screenshots/v0.2.0-game.png",
+    "screenshots/v0.2.0-game-2.png"
+  ]
+}

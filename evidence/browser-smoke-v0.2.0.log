@@ -1,0 +1,10 @@
+# TIDEMARK v0.2.0 browser smoke log
+# testedCommit: a798130ed1e9652bb950b919e8f515962e399575
+# command: npm run test:browser
+# exitCode: 0
+
+
+> tidemark@0.2.0 test:browser
+> node tools/browser-smoke.js
+
+browser smoke OK: v0.2.0, room 2KYU, screenshot screenshots/v0.2.0-game.png

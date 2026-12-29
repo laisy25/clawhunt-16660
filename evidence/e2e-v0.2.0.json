@@ -1,0 +1,175 @@
+{
+  "suite": "tidemark-e2e",
+  "version": "0.2.0",
+  "testedCommit": "a798130ed1e9652bb950b919e8f515962e399575",
+  "testedAt": "2026-12-29T02:22:08.714Z",
+  "server": "loopback ephemeral port, 20 Hz",
+  "matches": [
+    {
+      "players": 2,
+      "mapId": "harbor",
+      "room": "2787",
+      "botProcesses": 1,
+      "totalWebSocketClients": 2,
+      "verification": {
+        "stateCount": 225,
+        "firstTick": 0,
+        "lastTick": 224,
+        "uniqueHashes": 225,
+        "finalScores": [
+          {
+            "name": "DRIVER",
+            "score": 0
+          },
+          {
+            "name": "BOT-2",
+            "score": 5
+          }
+        ],
+        "winner": "p2",
+        "endReason": "score"
+      },
+      "bots": [
+        {
+          "name": "BOT-2",
+          "pid": 128636,
+          "exitCode": 0,
+          "result": {
+            "ok": true,
+            "name": "BOT-2",
+            "playerId": "p2",
+            "version": "0.2.0",
+            "score": 5,
+            "winner": "p2",
+            "endReason": "score",
+            "ticks": 224
+          }
+        }
+      ],
+      "final": {
+        "winner": "p2",
+        "endReason": "score",
+        "tick": 224,
+        "scores": [
+          {
+            "id": "p1",
+            "name": "DRIVER",
+            "score": 0
+          },
+          {
+            "id": "p2",
+            "name": "BOT-2",
+            "score": 5
+          }
+        ]
+      }
+    },
+    {
+      "players": 4,
+      "mapId": "sandbar",
+      "room": "AZS9",
+      "botProcesses": 3,
+      "totalWebSocketClients": 4,
+      "verification": {
+        "stateCount": 361,
+        "firstTick": 0,
+        "lastTick": 360,
+        "uniqueHashes": 361,
+        "finalScores": [
+          {
+            "name": "DRIVER",
+            "score": 0
+          },
+          {
+            "name": "BOT-2",
+            "score": 5
+          },
+          {
+            "name": "BOT-3",
+            "score": 4
+          },
+          {
+            "name": "BOT-4",
+            "score": 4
+          }
+        ],
+        "winner": "p2",
+        "endReason": "score"
+      },
+      "bots": [
+        {
+          "name": "BOT-2",
+          "pid": 138624,
+          "exitCode": 0,
+          "result": {
+            "ok": true,
+            "name": "BOT-2",
+            "playerId": "p2",
+            "version": "0.2.0",
+            "score": 5,
+            "winner": "p2",
+            "endReason": "score",
+            "ticks": 360
+          }
+        },
+        {
+          "name": "BOT-3",
+          "pid": 139816,
+          "exitCode": 0,
+          "result": {
+            "ok": true,
+            "name": "BOT-3",
+            "playerId": "p3",
+            "version": "0.2.0",
+            "score": 4,
+            "winner": "p2",
+            "endReason": "score",
+            "ticks": 360
+          }
+        },
+        {
+          "name": "BOT-4",
+          "pid": 140248,
+          "exitCode": 0,
+          "result": {
+            "ok": true,
+            "name": "BOT-4",
+            "playerId": "p4",
+            "version": "0.2.0",
+            "score": 4,
+            "winner": "p2",
+            "endReason": "score",
+            "ticks": 360
+          }
+        }
+      ],
+      "final": {
+        "winner": "p2",
+        "endReason": "score",
+        "tick": 360,
+        "scores": [
+          {
+            "id": "p1",
+            "name": "DRIVER",
+            "score": 0
+          },
+          {
+            "id": "p2",
+            "name": "BOT-2",
+            "score": 5
+          },
+          {
+            "id": "p3",
+            "name": "BOT-3",
+            "score": 4
+          },
+          {
+            "id": "p4",
+            "name": "BOT-4",
+            "score": 4
+          }
+        ]
+      }
+    }
+  ]
+}
