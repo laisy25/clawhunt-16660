@@ -1,0 +1,80 @@
+{
+  "suite": "tidemark-provenance-check",
+  "version": "0.2.0",
+  "testedCommit": "86554fd495d60b7960d3e94cd88749a9cd937334",
+  "testedAt": "2026-12-29T02:23:02.320Z",
+  "checks": [
+    {
+      "label": "version is 0.2.0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "only declared runtime dependency is ws",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "no dev dependencies are declared",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "MIT code license is present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "CC0 content license is present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "third-party notices name Node.js, ws and Chrome",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "SOURCES states AI training/evaluation permission",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "README states the public repository",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "inventory stock count is honest (0 after this order)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "inventory claims no extra stock",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "no obvious credentials or personal paths in text files",
+      "ok": true,
+      "detail": "35 files scanned"
+    },
+    {
+      "label": "browser files contain no external resource URLs",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "no third-party image/audio/font files are present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "no package-lock dependency other than ws",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "failures": [],
+  "pass": true
+}

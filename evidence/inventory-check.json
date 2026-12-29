@@ -1,0 +1,255 @@
+{
+  "suite": "tidemark-inventory-check",
+  "version": "0.2.0",
+  "testedCommit": "86554fd495d60b7960d3e94cd88749a9cd937334",
+  "testedAt": "2026-12-29T02:23:01.408Z",
+  "checks": [
+    {
+      "label": "package.json version matches VERSION",
+      "ok": true,
+      "detail": "0.2.0 / 0.2.0"
+    },
+    {
+      "label": "package-lock version matches VERSION",
+      "ok": true,
+      "detail": "0.2.0"
+    },
+    {
+      "label": "inventory schema",
+      "ok": true,
+      "detail": "clawhunt.asset-inventory/1"
+    },
+    {
+      "label": "inventory version matches",
+      "ok": true,
+      "detail": "0.2.0"
+    },
+    {
+      "label": "this order contains 1 set",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "label": "inventory lists both versions",
+      "ok": true,
+      "detail": "v0.1.0, v0.2.0"
+    },
+    {
+      "label": "inventory maps match maps.js",
+      "ok": true,
+      "detail": "harbor,breakwater,sandbar"
+    },
+    {
+      "label": "inventory map count is 3",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "inventory player range is 2-4",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "inventory code license is MIT",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "inventory content license is CC0-1.0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "runtime dependency is only ws",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "no dev dependencies",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "inventory marks no stock after this order",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "inventory additional capacity is 1/72h",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "inventory sustained capacity is 2/week",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file README.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file CHANGELOG.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file LICENSE",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file CONTENT-LICENSE.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file THIRD_PARTY_NOTICES.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file inventory.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file manifest.sha256",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file docs/DELIVERY.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file docs/DESIGN.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file docs/SOURCES.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file docs/ACCEPTANCE.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file src/shared/version.js",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file src/shared/maps.js",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file src/shared/core.js",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file src/shared/bot.js",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file src/server/server.js",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file public/index.html",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file public/client.js",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file tools/e2e.js",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "required file tools/browser-smoke.js",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "manifest hashes match files",
+      "ok": true,
+      "detail": "37 entries"
+    },
+    {
+      "label": "manifest excludes evidence",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "manifest covers core deliverables",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "git work tree is available",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "current branch is main",
+      "ok": true,
+      "detail": "main"
+    },
+    {
+      "label": "tag v0.1.0 exists",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "tag v0.2.0 exists",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "v0.1.0 tag package version",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "v0.2.0 tag package version",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "v0.1.0 tag engine version",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "v0.2.0 tag engine version",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "v0.1.0 is an ancestor of HEAD",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "label": "v0.2.0 is an ancestor of HEAD",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "failures": [],
+  "pass": true
+}
