@@ -1,0 +1,48 @@
+{
+  "suite": "tidemark-browser-smoke",
+  "version": "0.1.0",
+  "testedCommit": "46a749df35ef4253fe0165a34d90372de3c6abb1",
+  "testedAt": "2026-12-29T02:07:21.442Z",
+  "browser": "Chrome/159.0.8154.113",
+  "server": "loopback ephemeral port",
+  "room": "TRZV",
+  "checks": {
+    "twoPagesConnected": true,
+    "roomCreated": true,
+    "secondPlayerJoined": true,
+    "bothReady": true,
+    "started": true,
+    "stateAdvancedOnBothPages": true,
+    "keyboardMovedFirstPlayer": true,
+    "pulse": null,
+    "pulseCapability": false,
+    "noConsoleErrors": true,
+    "noUnhandledExceptions": true,
+    "noExternalRequests": true,
+    "noHttpErrors": true
+  },
+  "observations": {
+    "before": {
+      "x": 1,
+      "y": 1,
+      "tick": 4
+    },
+    "afterMove": {
+      "x": 5,
+      "y": 1,
+      "tick": 14
+    },
+    "tickFirstPage": 14,
+    "tickSecondPage": 14,
+    "requests": 17,
+    "externalRequests": [],
+    "consoleErrors": [],
+    "exceptions": [],
+    "httpErrors": []
+  },
+  "screenshots": [
+    "screenshots/v0.1.0-lobby.png",
+    "screenshots/v0.1.0-game.png",
+    "screenshots/v0.1.0-game-2.png"
+  ]
+}

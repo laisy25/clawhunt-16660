@@ -1,0 +1,35 @@
+# TIDEMARK v0.1.0 test log
+# testedCommit: 46a749df35ef4253fe0165a34d90372de3c6abb1
+# command: npm ci; npm test
+# exitCode: 0
+
+
+> tidemark@0.1.0 test
+> node --test tests/core.test.js tests/server.test.js tests/structure.test.js
+
+✔ v0.1 metadata and maps are valid (2.8765ms)
+✔ createMatch places players on their docks and activates 3 core nodes (0.4796ms)
+✔ movement happens only on even ticks and walls stop a player (0.4123ms)
+✔ players cannot share a tile; the first slot wins a same-target race (0.2239ms)
+✔ pickup, carry and delivery score exactly one point (0.8819ms)
+✔ a core node respawns after its timer (0.3063ms)
+✔ reaching the score cap ends the match with a unique winner (0.1989ms)
+✔ the 180 second limit ends the match; equal scores are a draw (5.1561ms)
+✔ same seed and inputs replay to the same state hashes (1.2413ms)
+✔ v0.1 rejects unknown maps and player counts outside 2..2 (0.6422ms)
+✔ v0.1 does not implement pulse actions (0.171ms)
+✔ two clients create, join, ready and start; inputs are authoritative (76.2318ms)
+✔ room capacity, lobby departure and disconnect state are v0.1-safe (26.3377ms)
+✔ package metadata and version agree (1.4023ms)
+✔ required repository files exist (3.7828ms)
+✔ licenses identify MIT code and CC0 content (2.8095ms)
+✔ browser files do not reference external resources (1.8407ms)
+✔ v0.1 documents the honest feature set (0.5788ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 792.5168

@@ -1,0 +1,10 @@
+# TIDEMARK v0.1.0 browser smoke log
+# testedCommit: 46a749df35ef4253fe0165a34d90372de3c6abb1
+# command: npm run test:browser
+# exitCode: 0
+
+
+> tidemark@0.1.0 test:browser
+> node tools/browser-smoke.js
+
+browser smoke OK: v0.1.0, room TRZV, screenshot screenshots/v0.1.0-game.png
